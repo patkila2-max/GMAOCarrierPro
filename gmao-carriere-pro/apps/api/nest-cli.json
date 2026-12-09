@@ -1,0 +1,9 @@
+{
+  "version": "3",
+  "sources": ["src"],
+  "sourceRoot": "src",
+  "entryFile": "main.ts",
+  "compilerOptions": {
+    "tsConfigPath": "./tsconfig.json"
+  }
+}
