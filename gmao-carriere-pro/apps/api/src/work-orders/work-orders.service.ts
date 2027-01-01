@@ -12,6 +12,13 @@ export class WorkOrdersService {
   ) {}
 
   async create(createWorkOrderDto: any): Promise<WorkOrder> {
+    // Auto-generate WO number if not provided (e.g. WO-20270101-0042)
+    if (!createWorkOrderDto.woNumber) {
+      const now = new Date();
+      const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      const count = await this.workOrdersRepository.count();
+      createWorkOrderDto.woNumber = `WO-${ymd}-${String(count + 1).padStart(4, '0')}`;
+    }
     const workOrder = this.workOrdersRepository.create(createWorkOrderDto);
     const saved = await this.workOrdersRepository.save(workOrder);
     return Array.isArray(saved) ? saved[0] : saved;

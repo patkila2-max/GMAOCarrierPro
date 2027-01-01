@@ -1,0 +1,31 @@
+import { Equipment } from '../equipment/equipment.entity';
+import { User } from '../users/user.entity';
+import { WorkOrderType, WorkOrderPriority, WorkOrderStatus } from '../common/enums';
+export declare class WorkOrder {
+    id: number;
+    woNumber: string;
+    title: string;
+    description: string;
+    type: WorkOrderType;
+    priority: WorkOrderPriority;
+    status: WorkOrderStatus;
+    equipmentId: number;
+    equipment: Equipment;
+    assignedToId: number;
+    assignedTo: User;
+    createdById: number;
+    scheduledStart: Date;
+    scheduledEnd: Date;
+    actualStart: Date;
+    actualEnd: Date;
+    completedAt: Date;
+    laborHours: number;
+    partsCost: number;
+    totalCost: number;
+    location: string;
+    failureCode: string;
+    resolutionNotes: string;
+    createdAt: Date;
+    updatedAt: Date;
+    dueDate: Date;
+}

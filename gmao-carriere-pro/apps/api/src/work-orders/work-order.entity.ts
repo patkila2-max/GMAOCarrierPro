@@ -26,21 +26,21 @@ export class WorkOrder {
   description: string;
 
   @Column({
-    type: 'enum',
+    type: 'varchar',
     enum: WorkOrderType,
     default: WorkOrderType.CORRECTIVE,
   })
   type: WorkOrderType;
 
   @Column({
-    type: 'enum',
+    type: 'varchar',
     enum: WorkOrderPriority,
     default: WorkOrderPriority.MEDIUM,
   })
   priority: WorkOrderPriority;
 
   @Column({
-    type: 'enum',
+    type: 'varchar',
     enum: WorkOrderStatus,
     default: WorkOrderStatus.DRAFT,
   })
@@ -63,28 +63,28 @@ export class WorkOrder {
   @Column({ name: 'created_by' })
   createdById: number;
 
-  @Column({ name: 'scheduled_start', type: 'timestamp', nullable: true })
+  @Column({ name: 'scheduled_start', type: 'datetime', nullable: true })
   scheduledStart: Date;
 
-  @Column({ name: 'scheduled_end', type: 'timestamp', nullable: true })
+  @Column({ name: 'scheduled_end', type: 'datetime', nullable: true })
   scheduledEnd: Date;
 
-  @Column({ name: 'actual_start', type: 'timestamp', nullable: true })
+  @Column({ name: 'actual_start', type: 'datetime', nullable: true })
   actualStart: Date;
 
-  @Column({ name: 'actual_end', type: 'timestamp', nullable: true })
+  @Column({ name: 'actual_end', type: 'datetime', nullable: true })
   actualEnd: Date;
 
-  @Column({ name: 'completed_at', type: 'timestamp', nullable: true })
+  @Column({ name: 'completed_at', type: 'datetime', nullable: true })
   completedAt: Date;
 
-  @Column({ name: 'labor_hours', type: 'decimal', precision: 10, scale: 2, default: 0 })
+  @Column({ name: 'labor_hours', type: 'real', default: 0 })
   laborHours: number;
 
-  @Column({ name: 'parts_cost', type: 'decimal', precision: 10, scale: 2, default: 0 })
+  @Column({ name: 'parts_cost', type: 'real', default: 0 })
   partsCost: number;
 
-  @Column({ name: 'total_cost', type: 'decimal', precision: 10, scale: 2, default: 0 })
+  @Column({ name: 'total_cost', type: 'real', default: 0 })
   totalCost: number;
 
   @Column({ nullable: true })

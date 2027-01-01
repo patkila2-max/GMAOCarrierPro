@@ -24,14 +24,14 @@ export class Equipment {
   name: string;
 
   @Column({
-    type: 'enum',
+    type: 'varchar',
     enum: EquipmentType,
     default: EquipmentType.OTHER,
   })
   type: EquipmentType;
 
   @Column({
-    type: 'enum',
+    type: 'varchar',
     enum: EquipmentStatus,
     default: EquipmentStatus.ACTIVE,
   })
@@ -65,10 +65,10 @@ export class Equipment {
   @Column({ name: 'warranty_expiry', type: 'date', nullable: true })
   warrantyExpiry: Date;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2, nullable: true })
+  @Column({ type: 'real', nullable: true })
   value: number;
 
-  @Column({ name: 'operating_hours', type: 'decimal', precision: 10, scale: 2, default: 0 })
+  @Column({ name: 'operating_hours', type: 'real', default: 0 })
   operatingHours: number;
 
   @Column({ name: 'last_maintenance_date', type: 'date', nullable: true })

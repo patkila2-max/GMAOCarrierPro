@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   UseGuards,
+  Request,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { WorkOrdersService } from './work-orders.service';
@@ -22,7 +23,11 @@ export class WorkOrdersController {
   @Post()
   @ApiOperation({ summary: 'Create a new work order' })
   @ApiResponse({ status: 201, description: 'Work order created successfully' })
-  create(@Body() createWorkOrderDto: any) {
+  create(@Body() createWorkOrderDto: any, @Request() req: any) {
+    // Auto-attribute creator from JWT if not provided
+    if (!createWorkOrderDto.createdBy && req?.user?.userId || req?.user?.sub) {
+      createWorkOrderDto.createdBy = req.user.sub;
+    }
     return this.workOrdersService.create(createWorkOrderDto);
   }
 
