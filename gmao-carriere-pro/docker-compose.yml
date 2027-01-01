@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:14-alpine
+    container_name: gmao-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gmao_carriere_pro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: GmaoCarriere2024!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - gmao-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache (Optional)
+  redis:
+    image: redis:7-alpine
+    container_name: gmao-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - gmao-network
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Application
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: gmao-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: GmaoCarriere2024!
+      DB_NAME: gmao_carriere_pro
+      JWT_SECRET: gmao-carriere-pro-jwt-secret-key-minimum-32-characters-long
+      JWT_EXPIRATION: 15m
+      REFRESH_SECRET: gmao-carriere-pro-refresh-secret-key-minimum-32-chars
+      REFRESH_EXPIRATION: 7d
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - gmao-network
+    volumes:
+      - ./apps/api:/app/apps/api
+      - /app/apps/api/node_modules
+    command: npm run start:dev
+
+networks:
+  gmao-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
